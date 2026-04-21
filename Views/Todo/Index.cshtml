@@ -1,0 +1,27 @@
+﻿@model IEnumerable<GitTodo.Models.Todo>
+
+<h2>Todo List</h2>
+
+<a href="/Todo/Create">Add New Todo</a>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.Title</td>
+        <td>@item.Description</td>
+        <td>@item.IsCompleted</td>
+        <td>
+            <a href="/Todo/Edit/@item.Id">Edit</a> |
+            <a href="/Todo/Delete/@item.Id">Delete</a>
+        </td>
+    </tr>
+}
+</table>
